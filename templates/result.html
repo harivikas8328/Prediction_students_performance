@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Performance Result</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* ================= BODY ================= */
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: 'Poppins', sans-serif;
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    rgba(15, 23, 42, 0.94),
+                    rgba(30, 41, 59, 0.88)
+                ),
+
+                url("static/result.gif");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        header {
+
+            width: 100%;
+
+            padding: 25px 20px;
+
+            text-align: center;
+
+            background: rgba(15, 23, 42, 0.75);
+
+            backdrop-filter: blur(12px);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.1);
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.25);
+        }
+
+
+        header h1 {
+
+            font-size: 30px;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #38bdf8,
+                    #818cf8,
+                    #c084fc
+                );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            margin-bottom: 5px;
+        }
+
+
+        header p {
+
+            font-size: 13px;
+
+            color: #94a3b8;
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .container-main {
+
+            flex: 1;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 45px 20px;
+        }
+
+
+        /* ================= MAIN CARD ================= */
+
+        .result-card {
+
+            width: 100%;
+
+            max-width: 850px;
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            background:
+                rgba(15, 23, 42, 0.75);
+
+            backdrop-filter: blur(18px);
+
+            border:
+                1px solid rgba(255,255,255,0.12);
+
+            box-shadow:
+                0 20px 60px rgba(0,0,0,0.45);
+
+            animation:
+                fadeUp 0.8s ease;
+        }
+
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(30px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        /* ================= RESULT HEADER ================= */
+
+        .result-header {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+
+        .result-icon {
+
+            width: 75px;
+
+            height: 75px;
+
+            margin: 0 auto 15px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #38bdf8,
+                    #6366f1
+                );
+
+            box-shadow:
+                0 10px 30px
+                rgba(56,189,248,0.35);
+        }
+
+
+        .result-header h2 {
+
+            font-size: 25px;
+
+            font-weight: 600;
+
+            margin-bottom: 5px;
+        }
+
+
+        .result-header p {
+
+            color: #94a3b8;
+
+            font-size: 13px;
+        }
+
+
+        /* ================= SECTION TITLE ================= */
+
+        .section-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin: 25px 0 15px;
+
+            font-size: 17px;
+
+            font-weight: 600;
+
+            color: #38bdf8;
+        }
+
+
+        .section-title i {
+
+            width: 35px;
+
+            height: 35px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background:
+                rgba(56,189,248,0.12);
+        }
+
+
+        /* ================= DETAILS GRID ================= */
+
+        .details-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+        }
+
+
+        .detail-box {
+
+            padding: 16px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(30,41,59,0.7);
+
+            border:
+                1px solid rgba(255,255,255,0.07);
+
+            transition:
+                all 0.3s ease;
+        }
+
+
+        .detail-box:hover {
+
+            transform:
+                translateY(-3px);
+
+            border-color:
+                rgba(56,189,248,0.4);
+        }
+
+
+        .detail-label {
+
+            display: block;
+
+            font-size: 11px;
+
+            color: #94a3b8;
+
+            margin-bottom: 5px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.5px;
+        }
+
+
+        .detail-value {
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            color: white;
+        }
+
+
+        /* ================= SCORE CARDS ================= */
+
+        .scores-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-top: 15px;
+        }
+
+
+        .score-card {
+
+            position: relative;
+
+            padding: 25px 15px;
+
+            text-align: center;
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(30,41,59,0.9),
+                    rgba(15,23,42,0.85)
+                );
+
+            border:
+                1px solid rgba(255,255,255,0.08);
+
+            overflow: hidden;
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+
+        .score-card:hover {
+
+            transform:
+                translateY(-6px);
+
+            box-shadow:
+                0 12px 30px
+                rgba(0,0,0,0.3);
+        }
+
+
+        .score-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            right: 0;
+
+            height: 4px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #38bdf8,
+                    #6366f1
+                );
+        }
+
+
+        .score-icon {
+
+            font-size: 25px;
+
+            margin-bottom: 10px;
+
+            color: #38bdf8;
+        }
+
+
+        .score-name {
+
+            font-size: 13px;
+
+            color: #94a3b8;
+
+            margin-bottom: 8px;
+        }
+
+
+        .score {
+
+            font-size: 35px;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #38bdf8,
+                    #818cf8
+                );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .score-total {
+
+            font-size: 11px;
+
+            color: #64748b;
+        }
+
+
+        /* ================= OVERALL RESULT ================= */
+
+        .overall {
+
+            margin-top: 25px;
+
+            padding: 20px;
+
+            border-radius: 16px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(14,165,233,0.12),
+                    rgba(99,102,241,0.12)
+                );
+
+            border:
+                1px solid rgba(56,189,248,0.15);
+        }
+
+
+        .overall h4 {
+
+            font-size: 14px;
+
+            color: #cbd5e1;
+
+            margin-bottom: 5px;
+        }
+
+
+        .overall p {
+
+            font-size: 12px;
+
+            color: #94a3b8;
+
+            margin: 0;
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        .button-container {
+
+            display: flex;
+
+            justify-content: center;
+
+            margin-top: 30px;
+        }
+
+
+        .btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 13px 30px;
+
+            border-radius: 12px;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #0ea5e9,
+                    #6366f1
+                );
+
+            box-shadow:
+                0 8px 25px
+                rgba(99,102,241,0.35);
+
+            transition:
+                all 0.3s ease;
+        }
+
+
+        .btn:hover {
+
+            color: white;
+
+            text-decoration: none;
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 12px 30px
+                rgba(99,102,241,0.5);
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+
+            padding: 22px;
+
+            text-align: center;
+
+            background:
+                rgba(15,23,42,0.82);
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+
+        footer strong {
+
+            color: #38bdf8;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 700px) {
+
+            header h1 {
+
+                font-size: 22px;
+            }
+
+
+            .result-card {
+
+                padding: 25px 18px;
+            }
+
+
+            .details-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .scores-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .score-card {
+
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <h1>
+            🎓 Student Performance Result
+        </h1>
+
+        <p>
+            Machine Learning Based Academic Performance Prediction
+        </p>
+
+    </header>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="container-main">
+
+        <div class="result-card">
+
+
+            <!-- Result Header -->
+
+            <div class="result-header">
+
+                <div class="result-icon">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                </div>
+
+                <h2>
+                    Prediction Result
+                </h2>
+
+                <p>
+                    Student details and predicted academic performance
+                </p>
+
+            </div>
+
+
+
+            <!-- ================= STUDENT DETAILS ================= -->
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-user-graduate"></i>
+
+                Student Details
+
+            </div>
+
+
+            <div class="details-grid">
+
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Gender
+                    </span>
+
+                    <span class="detail-value">
+                        👤 {{ gender }}
+                    </span>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Race / Ethnicity
+                    </span>
+
+                    <span class="detail-value">
+                        🌎 {{ race }}
+                    </span>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Parent's Education
+                    </span>
+
+                    <span class="detail-value">
+                        🎓 {{ education }}
+                    </span>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Lunch Type
+                    </span>
+
+                    <span class="detail-value">
+                        🍴 {{ lunch }}
+                    </span>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Test Preparation
+                    </span>
+
+                    <span class="detail-value">
+                        📘 {{ course }}
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================= PREDICTION ================= -->
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                Predicted Marks
+
+            </div>
+
+
+            <div class="scores-grid">
+
+
+                <!-- Maths -->
+
+                <div class="score-card">
+
+                    <div class="score-icon">
+
+                        <i class="fa-solid fa-calculator"></i>
+
+                    </div>
+
+                    <div class="score-name">
+                        Mathematics
+                    </div>
+
+                    <div class="score">
+                        {{ math_score }}
+                    </div>
+
+                    <div class="score-total">
+                        Marks out of 100
+                    </div>
+
+                </div>
+
+
+                <!-- Reading -->
+
+                <div class="score-card">
+
+                    <div class="score-icon">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                    </div>
+
+                    <div class="score-name">
+                        Reading
+                    </div>
+
+                    <div class="score">
+                        {{ reading_score }}
+                    </div>
+
+                    <div class="score-total">
+                        Marks out of 100
+                    </div>
+
+                </div>
+
+
+                <!-- Writing -->
+
+                <div class="score-card">
+
+                    <div class="score-icon">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                    </div>
+
+                    <div class="score-name">
+                        Writing
+                    </div>
+
+                    <div class="score">
+                        {{ writing_score }}
+                    </div>
+
+                    <div class="score-total">
+                        Marks out of 100
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================= OVERALL ================= -->
+
+            <div class="overall">
+
+                <h4>
+                    <i class="fa-solid fa-lightbulb"></i>
+                    Prediction Insight
+                </h4>
+
+                <p>
+                    These predicted scores are generated using
+                    educational and demographic information
+                    processed by the machine learning model.
+                </p>
+
+            </div>
+
+
+
+            <!-- ================= BUTTON ================= -->
+
+            <div class="button-container">
+
+                <a href="/" class="btn">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Back to Home
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+
+            <strong>About the Concept</strong>
+
+            <br>
+
+            This prediction system uses
+            <strong>Machine Learning algorithms</strong>
+            to analyze student characteristics,
+            parental education, lunch type and
+            test preparation to estimate performance
+            in Mathematics, Reading and Writing.
+
+        </p>
+
+        <p style="margin:0;">
+
+            📊 Educational Data Analysis
+            &nbsp; | &nbsp;
+            🤖 Machine Learning
+            &nbsp; | &nbsp;
+            🎓 Student Project
+
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
